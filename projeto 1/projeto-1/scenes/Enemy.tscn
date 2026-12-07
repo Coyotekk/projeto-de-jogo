@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://qg0rq3rtpmry"]
+
+[ext_resource type="PackedScene" uid="uid://cihumh7hncx8i" path="res://scenes/y_bot.tscn" id="1_3gvst"]
+[ext_resource type="Script" uid="uid://b0et16pam6qb4" path="res://scripts/enemy.gd" id="1_iwav8"]
+[ext_resource type="Script" uid="uid://bfelswlljb7e0" path="res://scripts/hurtbox.gd" id="2_1i2q2"]
+[ext_resource type="Script" uid="uid://67nr7l04y8vc" path="res://scripts/hitbox.gd" id="4_ly5gv"]
+[ext_resource type="Script" uid="uid://blmxt8aylcquy" path="res://scripts/stats.gd" id="5_82o86"]
+[ext_resource type="Script" uid="uid://b5231t5mum0ln" path="res://scripts/statemachine.gd" id="6_iwav8"]
+[ext_resource type="Script" uid="uid://b13sgoe6jb3t3" path="res://scripts/enemy_idle.gd" id="7_82o86"]
+[ext_resource type="Script" uid="uid://cogt7rqxykayq" path="res://scripts/enemy_chase.gd" id="8_1gqeq"]
+[ext_resource type="Script" uid="uid://b4p6qc0ns80j3" path="res://scripts/enemy_attack.gd" id="9_isvm2"]
+[ext_resource type="Script" uid="uid://bjsbmrcbv77rl" path="res://scripts/enemy_dead.gd" id="10_gr8dl"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_uwjbs"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_l4wxi"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_uwjbs"]
+
+[node name="Node3D" type="Node3D" unique_id=2113086843]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="Enemy" type="CharacterBody3D" parent="." unique_id=1436301265]
+script = ExtResource("1_iwav8")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Enemy" unique_id=2077138330]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.855, 0)
+shape = SubResource("CapsuleShape3D_uwjbs")
+
+[node name="Hurtbox" type="Area3D" parent="Enemy" unique_id=1318480645]
+script = ExtResource("2_1i2q2")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Enemy/Hurtbox" unique_id=1432050242]
+shape = SubResource("CapsuleShape3D_l4wxi")
+
+[node name="visuals" type="Node3D" parent="Enemy" unique_id=1099224757]
+
+[node name="y_bot" parent="Enemy/visuals" unique_id=989039123 instance=ExtResource("1_3gvst")]
+
+[node name="Hitbox" type="Area3D" parent="Enemy/visuals/y_bot" unique_id=2061681079]
+script = ExtResource("4_ly5gv")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Enemy/visuals/y_bot/Hitbox" unique_id=1019676365]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0.5)
+shape = SubResource("BoxShape3D_uwjbs")
+
+[node name="Stats" type="Node" parent="Enemy" unique_id=1971512399]
+script = ExtResource("5_82o86")
+
+[node name="statemachine" type="Node" parent="Enemy" unique_id=840207849]
+script = ExtResource("6_iwav8")
+
+[node name="Idle" type="Node" parent="Enemy/statemachine" unique_id=86245774]
+script = ExtResource("7_82o86")
+
+[node name="Chase" type="Node" parent="Enemy/statemachine" unique_id=2117371036]
+script = ExtResource("8_1gqeq")
+
+[node name="Attack" type="Node" parent="Enemy/statemachine" unique_id=1823451361]
+script = ExtResource("9_isvm2")
+
+[node name="Dead" type="Node" parent="Enemy/statemachine" unique_id=2014502100]
+script = ExtResource("10_gr8dl")

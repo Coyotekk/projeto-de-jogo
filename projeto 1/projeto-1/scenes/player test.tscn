@@ -1,0 +1,89 @@
+[gd_scene format=3 uid="uid://bb10wp8x7j6yh"]
+
+[ext_resource type="PackedScene" uid="uid://cia4e88k35ldo" path="res://scenes/player.tscn" id="1_7f0ey"]
+[ext_resource type="Script" uid="uid://es18nn6v1mbx" path="res://scripts/training_dummy.gd" id="2_gyq1a"]
+[ext_resource type="Script" uid="uid://blmxt8aylcquy" path="res://scripts/stats.gd" id="3_wsrlb"]
+[ext_resource type="Script" uid="uid://bfelswlljb7e0" path="res://scripts/hurtbox.gd" id="4_gyq1a"]
+[ext_resource type="Script" uid="uid://dm3glma6oirb2" path="res://scripts/hud.gd" id="5_wsrlb"]
+[ext_resource type="PackedScene" uid="uid://qg0rq3rtpmry" path="res://scenes/Enemy.tscn" id="6_gyq1a"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_y4t8o"]
+
+[sub_resource type="Sky" id="Sky_uwjbs"]
+sky_material = SubResource("ProceduralSkyMaterial_y4t8o")
+
+[sub_resource type="Environment" id="Environment_uwjbs"]
+background_mode = 2
+sky = SubResource("Sky_uwjbs")
+ambient_light_source = 3
+glow_enabled = true
+glow_bloom = 0.3
+fog_enabled = true
+fog_light_energy = 1.15
+fog_sun_scatter = 0.45
+fog_aerial_perspective = 0.77
+fog_sky_affect = 0.635
+fog_height = 1.45
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_uwjbs"]
+size = Vector2(10, 10)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_uwjbs"]
+size = Vector3(10, 0.01, 10)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_uwjbs"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_l4wxi"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_l4wxi"]
+
+[node name="Node3D" type="Node3D" unique_id=1600303576]
+
+[node name="player" parent="." unique_id=834295391 instance=ExtResource("1_7f0ey")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.41, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1855280905]
+environment = SubResource("Environment_uwjbs")
+
+[node name="RigidBody3D" type="RigidBody3D" parent="." unique_id=923702249]
+freeze = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody3D" unique_id=525672721]
+mesh = SubResource("PlaneMesh_uwjbs")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D" unique_id=615523608]
+shape = SubResource("BoxShape3D_uwjbs")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=933471516]
+transform = Transform3D(1, 0, 0, 0, 0.8290376, 0.5591929, 0, -0.5591929, 0.8290376, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Node3D" type="Node3D" parent="." unique_id=682526534]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.77, 1.425, 0)
+
+[node name="TrainingDummy" type="StaticBody3D" parent="Node3D" unique_id=622199783]
+script = ExtResource("2_gyq1a")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Node3D/TrainingDummy" unique_id=197076161]
+shape = SubResource("CapsuleShape3D_uwjbs")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D/TrainingDummy" unique_id=327463685]
+mesh = SubResource("CapsuleMesh_l4wxi")
+
+[node name="Stats" type="Node" parent="Node3D/TrainingDummy" unique_id=2078595786]
+script = ExtResource("3_wsrlb")
+
+[node name="Hurtbox" type="Area3D" parent="Node3D/TrainingDummy" unique_id=859962698]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("4_gyq1a")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Node3D/TrainingDummy/Hurtbox" unique_id=422022535]
+shape = SubResource("CapsuleShape3D_l4wxi")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1931531392]
+script = ExtResource("5_wsrlb")
+bar_size = Vector2(280, 7)
+
+[node name="Node3D2" parent="." unique_id=2113086843 instance=ExtResource("6_gyq1a")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.008482456, 0.0051023588, 2.5747263)

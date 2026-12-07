@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://cia4e88k35ldo"]
+
+[ext_resource type="Script" uid="uid://h8b38eb6tuy3" path="res://scripts/player.gd" id="1_qhqgy"]
+[ext_resource type="Script" uid="uid://bbi3x5p1ap2af" path="res://scripts/camera_rig.gd" id="2_dqkch"]
+[ext_resource type="PackedScene" uid="uid://l05llrx6qa5y" path="res://scenes/player_visualV2.tscn" id="2_g2els"]
+[ext_resource type="Script" uid="uid://b5231t5mum0ln" path="res://scripts/statemachine.gd" id="4_dqkch"]
+[ext_resource type="Script" uid="uid://67nr7l04y8vc" path="res://scripts/hitbox.gd" id="4_ur7pv"]
+[ext_resource type="Script" uid="uid://bwl8ddrg0v7aq" path="res://scripts/state_idle.gd" id="5_qlg0r"]
+[ext_resource type="Script" uid="uid://c6q28ubhebs15" path="res://scripts/state_move.gd" id="6_fjrip"]
+[ext_resource type="Script" uid="uid://dioto5er6serj" path="res://scripts/state_air.gd" id="7_smehm"]
+[ext_resource type="Script" uid="uid://blmxt8aylcquy" path="res://scripts/stats.gd" id="8_smehm"]
+[ext_resource type="Script" uid="uid://com8t8lwt3mv8" path="res://scripts/state_attack.gd" id="9_y4r1p"]
+[ext_resource type="Script" uid="uid://bnl40gcr00hvm" path="res://scripts/state_roll.gd" id="10_d2wvv"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2ed71"]
+size = Vector3(0.61, 0.295, 0.555)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_y4t8o"]
+radius = 0.245
+height = 1.82
+
+[node name="player" type="Node3D" unique_id=834295391]
+
+[node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=647387569]
+script = ExtResource("1_qhqgy")
+
+[node name="camera_m" type="Node3D" parent="CharacterBody3D" unique_id=2053487046]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 1, 0)
+script = ExtResource("2_dqkch")
+
+[node name="SpringArm3D" type="SpringArm3D" parent="CharacterBody3D/camera_m" unique_id=434560382]
+spring_length = 3.0
+margin = 1.0
+
+[node name="Camera3D" type="Camera3D" parent="CharacterBody3D/camera_m/SpringArm3D" unique_id=1281274579]
+transform = Transform3D(1, 0, 0, 0, 1.0000001, 2.9802322e-08, 0, -2.9802322e-08, 1.0000001, 0, 0, 0)
+fov = 70.0
+
+[node name="visuals" type="Node3D" parent="CharacterBody3D" unique_id=396199307]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="x_bot" parent="CharacterBody3D/visuals" unique_id=1973391966 instance=ExtResource("2_g2els")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.935, 0)
+
+[node name="Hitbox" type="Area3D" parent="CharacterBody3D/visuals/x_bot" unique_id=371014592]
+collision_layer = 0
+collision_mask = 4
+script = ExtResource("4_ur7pv")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D/visuals/x_bot/Hitbox" unique_id=1065565057]
+transform = Transform3D(0.735, 0, 0, 0, 0.735, 0, 0, 0, 0.735, -0.09, 1.35, 0.705)
+shape = SubResource("BoxShape3D_2ed71")
+
+[node name="statemachine" type="Node" parent="CharacterBody3D" unique_id=1839346476]
+script = ExtResource("4_dqkch")
+
+[node name="Idle" type="Node" parent="CharacterBody3D/statemachine" unique_id=1398892015]
+script = ExtResource("5_qlg0r")
+
+[node name="Move" type="Node" parent="CharacterBody3D/statemachine" unique_id=679028518]
+script = ExtResource("6_fjrip")
+
+[node name="Air" type="Node" parent="CharacterBody3D/statemachine" unique_id=1959751536]
+script = ExtResource("7_smehm")
+
+[node name="Attack" type="Node" parent="CharacterBody3D/statemachine" unique_id=298974306]
+script = ExtResource("9_y4r1p")
+
+[node name="Roll" type="Node" parent="CharacterBody3D/statemachine" unique_id=307338180]
+script = ExtResource("10_d2wvv")
+animation_speed = 1.5
+roll_duration = 1.5
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D" unique_id=699757775]
+transform = Transform3D(0.98, 0, 0, 0, 0.98, 0, 0, 0, 0.98, 0, -0.065, 0)
+shape = SubResource("CapsuleShape3D_y4t8o")
+
+[node name="Stats" type="Node" parent="CharacterBody3D" unique_id=143275170]
+script = ExtResource("8_smehm")

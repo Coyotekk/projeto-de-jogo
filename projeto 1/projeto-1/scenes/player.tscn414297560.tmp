@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://cia4e88k35ldo"]
+
+[ext_resource type="Script" uid="uid://h8b38eb6tuy3" path="res://scenes/player.gd" id="1_qhqgy"]
+[ext_resource type="Script" uid="uid://bbi3x5p1ap2af" path="res://scenes/camera_rig.gd" id="2_dqkch"]
+[ext_resource type="PackedScene" uid="uid://l05llrx6qa5y" path="res://scenes/player_visualV2.tscn" id="2_g2els"]
+[ext_resource type="Script" uid="uid://b5231t5mum0ln" path="res://scenes/statemachine.gd" id="4_dqkch"]
+[ext_resource type="Script" uid="uid://bwl8ddrg0v7aq" path="res://scenes/state_idle.gd" id="5_qlg0r"]
+[ext_resource type="Script" uid="uid://c6q28ubhebs15" path="res://scenes/state_move.gd" id="6_fjrip"]
+[ext_resource type="Script" uid="uid://dioto5er6serj" path="res://scenes/state_air.gd" id="7_smehm"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_y4t8o"]
+radius = 0.245
+height = 1.82
+
+[node name="player" type="Node3D" unique_id=834295391]
+
+[node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=647387569]
+script = ExtResource("1_qhqgy")
+turn_speed = null
+
+[node name="camera_m" type="Node3D" parent="CharacterBody3D" unique_id=2053487046]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 1, 0)
+script = ExtResource("2_dqkch")
+
+[node name="SpringArm3D" type="SpringArm3D" parent="CharacterBody3D/camera_m" unique_id=434560382]
+spring_length = 3.0
+margin = 1.0
+
+[node name="Camera3D" type="Camera3D" parent="CharacterBody3D/camera_m/SpringArm3D" unique_id=1281274579]
+transform = Transform3D(1, 0, 0, 0, 1.0000001, 2.9802322e-08, 0, -2.9802322e-08, 1.0000001, 0, 0, 0)
+fov = 70.0
+
+[node name="visuals" type="Node3D" parent="CharacterBody3D" unique_id=396199307]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="x_bot" parent="CharacterBody3D/visuals" unique_id=1973391966 instance=ExtResource("2_g2els")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.935, 0)
+
+[node name="statemachine" type="Node" parent="CharacterBody3D" unique_id=1839346476]
+script = ExtResource("4_dqkch")
+
+[node name="Idle" type="Node" parent="CharacterBody3D/statemachine" unique_id=1398892015]
+script = ExtResource("5_qlg0r")
+
+[node name="Move" type="Node" parent="CharacterBody3D/statemachine" unique_id=679028518]
+script = ExtResource("6_fjrip")
+
+[node name="Air" type="Node" parent="CharacterBody3D/statemachine" unique_id=1451659622]
+script = ExtResource("7_smehm")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D" unique_id=699757775]
+transform = Transform3D(0.98, 0, 0, 0, 0.98, 0, 0, 0, 0.98, 0, -0.065, 0)
+shape = SubResource("CapsuleShape3D_y4t8o")
+
+[node name="Stats" type="Node" parent="CharacterBody3D" unique_id=143275170]
